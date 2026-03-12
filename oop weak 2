@@ -1,0 +1,46 @@
+# Think Python - Chapter 1 Exercise 1.2
+
+# 1. Seconds in 42 minutes 42 seconds
+minutes = 42
+seconds = 42
+total_seconds = minutes * 60 + seconds
+print("Total seconds:", total_seconds)
+
+# 2. Miles in 10 kilometers
+km = 10
+miles = km / 1.61
+print("Miles:", miles)
+
+# 3. Average pace and speed
+distance_km = 10
+distance_miles = distance_km / 1.61
+
+total_time_seconds = 42 * 60 + 42
+
+pace = total_time_seconds / distance_miles
+pace_minutes = int(pace // 60)
+pace_seconds = pace % 60
+
+print("Pace per mile:", pace_minutes, "minutes", pace_seconds, "seconds")
+
+speed = distance_miles / (total_time_seconds / 3600)
+print("Average speed:", speed, "mph")
+
+
+# Think Python - Chapter 5 Exercise 5.1
+
+import time
+
+current = time.time()
+
+days = current // (24 * 3600)
+remaining = current % (24 * 3600)
+
+hours = remaining // 3600
+remaining = remaining % 3600
+
+minutes = remaining // 60
+seconds = remaining % 60
+
+print("Days since epoch:", int(days))
+print("Current time:", int(hours), ":", int(minutes), ":", int(seconds))
