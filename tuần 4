@@ -1,0 +1,86 @@
+class NhanVien:
+    LUONG_MAX = 50000
+
+    def __init__(self, tenNhanVien, luongCoBan, heSoLuong):
+        self.tenNhanVien = tenNhanVien
+        self.luongCoBan = luongCoBan
+        self.heSoLuong = heSoLuong
+
+    def tinhLuong(self):
+        return self.luongCoBan * self.heSoLuong
+
+    def inTTin(self):
+        print("Tên:", self.tenNhanVien)
+        print("Lương cơ bản:", self.luongCoBan)
+        print("Hệ số:", self.heSoLuong)
+        print("Lương:", self.tinhLuong())
+
+    def tangLuong(self, x):
+        if (self.heSoLuong + x) * self.luongCoBan > NhanVien.LUONG_MAX:
+            print("Vượt quá lương tối đa!")
+            return False
+        else:
+            self.heSoLuong += x
+            return True
+
+    # getter setter
+    def getTen(self):
+        return self.tenNhanVien
+
+    def setTen(self, ten):
+        self.tenNhanVien = ten
+
+
+# -------------------------
+
+class Point:
+    def __init__(self, x=0, y=0):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+
+class LineSegment:
+    def __init__(self, *args):
+        if len(args) == 0:
+            self.d1 = Point(8, 5)
+            self.d2 = Point(1, 0)
+
+        elif len(args) == 2:
+            self.d1 = args[0]
+            self.d2 = args[1]
+
+        elif len(args) == 4:
+            self.d1 = Point(args[0], args[1])
+            self.d2 = Point(args[2], args[3])
+
+    @classmethod
+    def copy(cls, S):
+        return cls(S.d1, S.d2)
+
+    def __str__(self):
+        return f"Line from {self.d1} to {self.d2}"
+
+
+# -------------------------
+# TEST
+
+print("=== NHAN VIEN ===")
+nv = NhanVien("Chuong", 1000, 5)
+nv.inTTin()
+
+print("\nTang luong...")
+nv.tangLuong(2)
+nv.inTTin()
+
+print("\n=== LINE SEGMENT ===")
+l1 = LineSegment()
+print(l1)
+
+l2 = LineSegment(Point(1, 2), Point(3, 4))
+print(l2)
+
+l3 = LineSegment(0, 0, 5, 5)
+print(l3)
